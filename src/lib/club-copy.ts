@@ -1,32 +1,167 @@
 export type Language = 'en' | 'ku' | 'ar';
 const en = {
- club: 'Karzan Equestrian Club', place: 'KURDISTAN · HORSES · OPEN COUNTRY', nav: ['The seasons', 'Our rides', 'The trail', 'The gallery'], book: 'Book a ride', menu: 'Menu', close: 'Close menu',
- eyebrow: 'A LITTLE WILD. A LITTLE WONDERFUL.', title: ['Good horses.', 'Open skies.'], intro: 'Out here, the best way to know the land is from the saddle.', welcome: 'Welcome to Aspswar. Welcome to our corner of Kurdistan.', explore: 'Take a look around', scroll: 'FOLLOW THE TRAIL',
- seasonsLabel: 'THE LAND HAS TWO STORIES', seasonsTitle: 'Same trail. Different world.', seasonsIntro: 'Golden flowers beneath your stirrups. Fresh snow along the fence. A change of season, a whole new ride.', spring: 'Spring in bloom', winter: 'Winter on the trail', lever: 'Change the season', seasonNote: 'PULL THE LEVER · CHANGE THE SCENERY',
- ridesLabel: 'PICK YOUR KIND OF DAY', ridesTitle: 'Saddle up, your way.', ridesIntro: 'A first hello to horses, a little open country, or a day with your people.', wanted: 'WANTED', rides: ['A first ride', 'The open trail', 'Ride together'], rideSubs: ['FOR THE CURIOUS', 'FOR THE WANDERERS', 'FOR GOOD COMPANY'], details: ['New to the saddle? Tell us your experience and ask the club about a suitable first ride.', 'Ask about the available trails, conditions and a ride suited to your experience.', 'Bring your people. Ask the club about group availability and the number of riders.'], flip: 'Turn over for details', back: 'Back to the poster', ask: 'Ask about this ride', availability: 'Ride options shown for enquiry. Details and availability to be confirmed by the club.',
- trailLabel: 'NO NEED TO RUSH', trailTitle: 'A day in the saddle.', steps: ['Arrive', 'Meet your horse', 'Ride', 'Return'], stepCopy: ['Leave the everyday behind.', 'A quiet hello before the trail.', 'Follow the land, find your rhythm.', 'Back to the yard, with a story.'],
- galleryLabel: 'FROM OUR OWN CAMERA', galleryTitle: 'A few days worth keeping.', galleryIntro: 'Real horses. Real people. Our little patch of the world.', drag: 'DRAG THE PHOTOS · TAP TO SEE THE COLOUR', captions: ['A hello in the yard', 'Out among the flowers', 'Good company on the trail', 'A day at the club', 'Tracks in fresh snow'],
- bookingLabel: 'SEND A TELEGRAM', bookingTitle: 'We’ll save you a saddle.', bookingIntro: 'Tell us a little about your ride. Your telegram opens in WhatsApp for you to send to the club.', telegram: 'ASPSWAR TELEGRAPH OFFICE', to: 'TO: KARZAN EQUESTRIAN CLUB', name: 'Your name', phone: 'Phone number', date: 'Preferred date', riders: 'Number of riders', experience: 'Riding experience', levels: ['First time', 'A little experience', 'Experienced rider'], send: 'Send via WhatsApp', note: 'A request, not a confirmed booking. The club will confirm availability.', missing: 'WhatsApp booking is not connected yet. The club’s number is needed before this telegram can be sent.', ready: 'TELEGRAM READY',
- footer: 'Find us in Kurdistan.', location: 'Location', locationMissing: 'Exact location to be added', hours: 'Opening hours', hoursMissing: 'Hours to be confirmed', contact: 'Phone & WhatsApp', contactMissing: 'Club number to be added', instagram: 'Instagram', instagramMissing: 'Club Instagram to be added', footerLine: 'Good horses. Kurdish hospitality.', rights: 'Aspswar · Karzan Equestrian Club', photoCredit: 'All photographs belong to the club.',
+ "club": "Karzan Equestrian Club",
+ "nav": [
+  "Seasons",
+  "Rides",
+  "Gallery",
+  "Visit"
+ ],
+ "book": "Book a ride",
+ "menu": "Menu",
+ "close": "Close",
+ "title": "Ride Kurdistan",
+ "intro": "Horses, hills and open sky.",
+ "spring": "Spring",
+ "winter": "Winter",
+ "seasonsTitle": "Every season",
+ "ridesTitle": "Our rides",
+ "rides": [
+  "First ride",
+  "Open trail",
+  "Group ride"
+ ],
+ "details": [
+  "For beginners.",
+  "Into the hills.",
+  "For friends and family."
+ ],
+ "ask": "Book this ride",
+ "galleryTitle": "Moments",
+ "captions": [
+  "At the club",
+  "Spring fields",
+  "On the trail",
+  "The yard",
+  "First snow"
+ ],
+ "bookingTitle": "Reserve your ride",
+ "name": "Name",
+ "phone": "Phone",
+ "date": "Date",
+ "riders": "Riders",
+ "experience": "Experience",
+ "levels": [
+  "First time",
+  "Some experience",
+  "Experienced"
+ ],
+ "send": "Send on WhatsApp",
+ "note": "We will confirm on WhatsApp.",
+ "missing": "WhatsApp is not connected yet.",
+ "to": "To: Karzan Equestrian Club",
+ "visit": "Visit us",
+ "map": "Open in Google Maps",
+ "instagram": "Instagram"
 };
-type Copy = typeof en;
-const ku: Copy = {
- club:'یانه‌ی کارزان بۆ ئەسپسواری', place:'کوردستان · ئەسپ · سروشت', nav:['وەرزەکان','سوارییەکانمان','ڕێڕەو','وێنەکان'],book:'سوارییەک داوا بکە',menu:'پێڕست',close:'داخستنی پێڕست',
- eyebrow:'کەمێک کێوی. کەمێک جوان.', title:['ئەسپی جوان.','ئاسمانی کراوە.'],intro:'لێرە، باشترین ڕێگا بۆ ناسینی خاکەکە لەسەر پشت ئەسپە.',welcome:'بەخێربێیت بۆ ئەسپسوار. بەخێربێیت بۆ گۆشەکەمان لە کوردستان.',explore:'سەیرێک بکە',scroll:'بەدوای ڕێڕەوەکەدا بڕۆ',
- seasonsLabel:'خاکەکە دوو چیرۆکی هەیە',seasonsTitle:'هەمان ڕێڕەو. جیهانێکی جیاواز.',seasonsIntro:'گوڵی زەرد لە ژێر پێت. بەفری تازە لە تەنیشت پەرژینەکان. وەرزێکی نوێ و سوارییەکی نوێ.',spring:'بەهاری گوڵاوگوڵ',winter:'زستان لە ڕێڕەو',lever:'گۆڕینی وەرز',seasonNote:'دەستەکە ڕابکێشە · دیمەنەکە بگۆڕە',
- ridesLabel:'ڕۆژەکەت هەڵبژێرە',ridesTitle:'بە شێوازی خۆت سوار بە.',ridesIntro:'یەکەم ناسین لەگەڵ ئەسپ، گەشتێک لە سروشت، یان ڕۆژێک لەگەڵ هاوڕێکانت.',wanted:'داواکراو',rides:['یەکەم سواری','ڕێڕەوی سروشت','سواری بەکۆمەڵ'],rideSubs:['بۆ حەزدارەکان','بۆ گەڕیدەکان','بۆ هاوڕێیەتی'],details:['تازە دەست بە ئەسپسواری دەکەیت؟ ئەزموونەکەت بڵێ و لە یانەکە بپرسە سەبارەت بە سوارییەکی گونجاو.','لە ڕێڕەوە بەردەستەکان و بارودۆخەکان بپرسە بۆ سوارییەکی گونجاو.','هاوڕێکانت بهێنە. لە یانەکە بپرسە سەبارەت بە سواری بەکۆمەڵ و ژمارەی سوارەکان.'],flip:'بۆ وردەکاری بیگەڕێنەوە',back:'بگەڕێوە بۆ پۆستەر',ask:'دەربارەی ئەم سوارییە بپرسە',availability:'هەڵبژاردەکان بۆ پرسیارن. وردەکاری و بەردەستی لەلایەن یانەکەوە پشتڕاست دەکرێنەوە.',
- trailLabel:'پێویست ناکات پەلە بکەیت',trailTitle:'ڕۆژێک لەسەر پشت ئەسپ.',steps:['گەیشتن','ناسینی ئەسپەکەت','سواری','گەڕانەوە'],stepCopy:['ڕۆژانەکەت بەجێبهێڵە.','سڵاوێکی ئارام پێش گەشت.','بەدوای سروشتدا بڕۆ.','گەڕانەوە بۆ یانە بە چیرۆکێکەوە.'],
- galleryLabel:'لە کامێرای خۆمانەوە',galleryTitle:'ڕۆژانی شایەنی یادگاری.',galleryIntro:'ئەسپی ڕاستەقینە. خەڵکی ڕاستەقینە. گۆشەکەمان لەم جیهانە.',drag:'وێنەکان ڕابکێشە · بۆ ڕەنگەکان دەستی لێ بدە',captions:['سڵاوێک لە حەوشە','لە ناو گوڵەکان','هاوڕێیەتی لە ڕێڕەو','ڕۆژێک لە یانە','شوێنپێ لە بەفری تازە'],
- bookingLabel:'تەلەگرامێک بنێرە',bookingTitle:'زینێکت بۆ دادەنێین.',bookingIntro:'کەمێک دەربارەی سوارییەکەت بڵێ. تەلەگرامەکەت لە واتساپ دەکرێتەوە بۆ ناردن بۆ یانەکە.',telegram:'نووسینگەی تەلەگرافی ئەسپسوار',to:'بۆ: یانەی کارزان بۆ ئەسپسواری',name:'ناوت',phone:'ژمارەی تەلەفۆن',date:'بەرواری خوازراو',riders:'ژمارەی سوارەکان',experience:'ئەزموونی ئەسپسواری',levels:['یەکەم جار','ئەزموونێکی کەم','سواری ئەزمووندار'],send:'بە واتساپ بینێرە',note:'ئەمە داواکارییە، نەک حجزێکی پشتڕاستکراو. یانەکە بەردەستی پشتڕاست دەکاتەوە.',missing:'داواکاری بە واتساپ هێشتا پەیوەست نەکراوە. ژمارەی یانەکە پێویستە بۆ ناردنی ئەم تەلەگرامە.',ready:'تەلەگرام ئامادەیە',
- footer:'لە کوردستان بماندۆزەوە.',location:'شوێن',locationMissing:'شوێنی ورد زیاد دەکرێت',hours:'کاتەکانی کار',hoursMissing:'کاتەکان پشتڕاست دەکرێنەوە',contact:'تەلەفۆن و واتساپ',contactMissing:'ژمارەی یانە زیاد دەکرێت',instagram:'ئینستاگرام',instagramMissing:'ئینستاگرامی یانە زیاد دەکرێت',footerLine:'ئەسپی جوان. میوانداری کوردی.',rights:'ئەسپسوار · یانەی کارزان بۆ ئەسپسواری',photoCredit:'هەموو وێنەکان هی یانەکەن.',
+const ku = {
+ "club": "یانه‌ی کارزان بۆ ئەسپسواری",
+ "nav": [
+  "وەرزەکان",
+  "سواری",
+  "وێنەکان",
+  "شوێن"
+ ],
+ "book": "سواری داوا بکە",
+ "menu": "پێڕست",
+ "close": "داخستن",
+ "title": "لە کوردستان سوار بە",
+ "intro": "ئەسپ، گرد و ئاسمانی کراوە.",
+ "spring": "بەهار",
+ "winter": "زستان",
+ "seasonsTitle": "هەموو وەرزێک",
+ "ridesTitle": "سوارییەکانمان",
+ "rides": [
+  "یەکەم سواری",
+  "ڕێڕەوی سروشت",
+  "سواری بەکۆمەڵ"
+ ],
+ "details": [
+  "بۆ تازەکاران.",
+  "بەرەو گردەکان.",
+  "بۆ هاوڕێ و خێزان."
+ ],
+ "ask": "ئەم سوارییە داوا بکە",
+ "galleryTitle": "یادگارییەکان",
+ "captions": [
+  "لە یانە",
+  "دەشتی بەهار",
+  "لە ڕێڕەو",
+  "حەوشە",
+  "یەکەم بەفر"
+ ],
+ "bookingTitle": "سوارییەکەت حجز بکە",
+ "name": "ناو",
+ "phone": "تەلەفۆن",
+ "date": "بەروار",
+ "riders": "ژمارەی سوار",
+ "experience": "ئەزموون",
+ "levels": [
+  "یەکەم جار",
+  "ئەزموونی کەم",
+  "ئەزمووندار"
+ ],
+ "send": "بە واتساپ بینێرە",
+ "note": "لە واتساپ پشتڕاستی دەکەینەوە.",
+ "missing": "واتساپ هێشتا پەیوەست نەکراوە.",
+ "to": "بۆ: یانەی کارزان",
+ "visit": "سەردانمان بکە",
+ "map": "لە نەخشەی گووگڵ بیکەرەوە",
+ "instagram": "ئینستاگرام"
 };
-const ar: Copy = {
- club:'نادي كارزان للفروسية',place:'كردستان · خيول · طبيعة',nav:['الفصول','جولاتنا','المسار','الصور'],book:'احجز جولة',menu:'القائمة',close:'إغلاق القائمة',eyebrow:'قليل من البرية. كثير من الجمال.',title:['خيول أصيلة.','سماء مفتوحة.'],intro:'هنا، أفضل طريقة للتعرّف على الأرض هي من فوق السرج.',welcome:'أهلاً بك في أسبسوار. أهلاً بك في ركننا من كردستان.',explore:'ألقِ نظرة حولك',scroll:'اتبع المسار',
- seasonsLabel:'للأرض حكايتان',seasonsTitle:'المسار نفسه. عالم مختلف.',seasonsIntro:'زهور ذهبية تحت قدميك، وثلج جديد على امتداد السياج. فصل جديد وجولة مختلفة.',spring:'الربيع المزهر',winter:'الشتاء على المسار',lever:'غيّر الفصل',seasonNote:'اسحب الذراع · غيّر المشهد',
- ridesLabel:'اختر يومك',ridesTitle:'اركب على طريقتك.',ridesIntro:'تعارف أول مع الخيول، أو جولة في الطبيعة، أو يوم مع أصدقائك.',wanted:'مطلوب',rides:['الجولة الأولى','المسار المفتوح','جولة معاً'],rideSubs:['للفضوليين','للمستكشفين','للصحبة الطيبة'],details:['جديد على ركوب الخيل؟ أخبرنا عن خبرتك واسأل النادي عن جولة أولى مناسبة.','اسأل عن المسارات المتاحة وظروفها وعن جولة تناسب خبرتك.','أحضر أصدقاءك. اسأل النادي عن توفر الجولات الجماعية وعدد الفرسان.'],flip:'اقلب الملصق للتفاصيل',back:'العودة للملصق',ask:'استفسر عن هذه الجولة',availability:'خيارات للاستفسار. يؤكد النادي التفاصيل والتوفر.',
- trailLabel:'لا داعي للعجلة',trailTitle:'يوم فوق السرج.',steps:['الوصول','تعرّف على حصانك','الركوب','العودة'],stepCopy:['اترك يومك المعتاد خلفك.','تحية هادئة قبل المسار.','اتبع الأرض واعثر على إيقاعك.','عودة إلى النادي ومعك حكاية.'],
- galleryLabel:'من كاميرتنا',galleryTitle:'أيام تستحق الذكرى.',galleryIntro:'خيول حقيقية. أشخاص حقيقيون. ركننا الصغير من العالم.',drag:'اسحب الصور · المسها لرؤية الألوان',captions:['تحية في الساحة','بين الزهور','صحبة على المسار','يوم في النادي','آثار في الثلج'],
- bookingLabel:'أرسل برقية',bookingTitle:'نحفظ لك سرجاً.',bookingIntro:'أخبرنا قليلاً عن جولتك. تفتح البرقية في واتساب لترسلها إلى النادي.',telegram:'مكتب أسبسوار للتلغراف',to:'إلى: نادي كارزان للفروسية',name:'اسمك',phone:'رقم الهاتف',date:'التاريخ المفضل',riders:'عدد الفرسان',experience:'خبرتك في الركوب',levels:['المرة الأولى','خبرة قليلة','فارس متمرس'],send:'أرسل عبر واتساب',note:'هذا طلب وليس حجزاً مؤكداً. سيؤكد النادي التوفر.',missing:'الحجز عبر واتساب غير متصل بعد. نحتاج إلى رقم النادي قبل إرسال هذه البرقية.',ready:'البرقية جاهزة',
- footer:'تجدنا في كردستان.',location:'الموقع',locationMissing:'سيُضاف الموقع الدقيق',hours:'ساعات العمل',hoursMissing:'سيتم تأكيد الساعات',contact:'الهاتف وواتساب',contactMissing:'سيُضاف رقم النادي',instagram:'إنستغرام',instagramMissing:'سيُضاف حساب النادي',footerLine:'خيول أصيلة. ضيافة كردية.',rights:'أسبسوار · نادي كارزان للفروسية',photoCredit:'جميع الصور ملك للنادي.',
+const ar = {
+ "club": "نادي كارزان للفروسية",
+ "nav": [
+  "الفصول",
+  "الجولات",
+  "الصور",
+  "الموقع"
+ ],
+ "book": "احجز جولة",
+ "menu": "القائمة",
+ "close": "إغلاق",
+ "title": "اركب في كردستان",
+ "intro": "خيول وتلال وسماء مفتوحة.",
+ "spring": "الربيع",
+ "winter": "الشتاء",
+ "seasonsTitle": "في كل فصل",
+ "ridesTitle": "جولاتنا",
+ "rides": [
+  "الجولة الأولى",
+  "المسار المفتوح",
+  "جولة جماعية"
+ ],
+ "details": [
+  "للمبتدئين.",
+  "نحو التلال.",
+  "للأصدقاء والعائلة."
+ ],
+ "ask": "احجز هذه الجولة",
+ "galleryTitle": "لحظات",
+ "captions": [
+  "في النادي",
+  "حقول الربيع",
+  "على المسار",
+  "الساحة",
+  "أول ثلج"
+ ],
+ "bookingTitle": "احجز جولتك",
+ "name": "الاسم",
+ "phone": "الهاتف",
+ "date": "التاريخ",
+ "riders": "عدد الفرسان",
+ "experience": "الخبرة",
+ "levels": [
+  "المرة الأولى",
+  "خبرة قليلة",
+  "متمرس"
+ ],
+ "send": "أرسل عبر واتساب",
+ "note": "سنؤكد عبر واتساب.",
+ "missing": "واتساب غير متصل بعد.",
+ "to": "إلى: نادي كارزان",
+ "visit": "زورونا",
+ "map": "افتح في خرائط جوجل",
+ "instagram": "إنستغرام"
 };
 export const copy = { en, ku, ar };

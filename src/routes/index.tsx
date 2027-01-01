@@ -1,58 +1,133 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { copy, type Language } from '../lib/club-copy';
 import { clubWhatsApp, telegramMessage, whatsappUrl } from '../lib/booking';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import spring from '../assets/spring.webp.asset.json';
 import winter from '../assets/winter.webp.asset.json';
 import rider from '../assets/rider.webp.asset.json';
 import trail from '../assets/trail.webp.asset.json';
 import club from '../assets/club.webp.asset.json';
 import logo from '../assets/club-logo.png.asset.json';
-import horse from '../assets/horse.png.asset.json';
 
 export const Route = createFileRoute('/')({
  head: () => ({ meta: [ {title:'Aspswar · Karzan Equestrian Club'}, {name:'description',content:'Real horses, open skies and Kurdish hospitality. Discover Karzan Equestrian Club and request a ride in Kurdistan.'}, {property:'og:title',content:'Aspswar · Karzan Equestrian Club'}, {property:'og:description',content:'A day in the saddle, in our corner of Kurdistan.'}, {property:'og:type',content:'website'}, {name:'twitter:card',content:'summary_large_image'} ] }),
  component: ClubPage,
 });
-const anchors = ['seasons','rides','trail','gallery'];
+const anchors = ['seasons','rides','gallery','visit'];
 const photos = [rider,spring,trail,club,winter];
 
-function Rope() { return <div className="rope-divider" aria-hidden="true"><span>◆</span></div>; }
-function Photo({url,caption,index}:{url:string;caption:string;index:number}) {
- const [position,setPosition] = useState({x:0,y:0}); const [colour,setColour] = useState(false);
- const drag = useRef<{x:number;y:number;px:number;py:number}|null>(null);
- const moved = useRef(false);
- function start(e:PointerEvent<HTMLButtonElement>) { if (e.pointerType==='touch') return; e.currentTarget.setPointerCapture(e.pointerId); moved.current=false;drag.current={x:e.clientX,y:e.clientY,px:position.x,py:position.y}; }
- function move(e:PointerEvent<HTMLButtonElement>) {const d=drag.current;if(!d)return;const dx=e.clientX-d.x;const dy=e.clientY-d.y;if(Math.abs(dx)+Math.abs(dy)>5)moved.current=true;setPosition({x:Math.max(-65,Math.min(65,d.px+dx)),y:Math.max(-35,Math.min(35,d.py+dy))});}
- return <button className={`pegged-photo ${colour?'in-colour':''}`} style={{'--tilt':`${index%2===0?-4:4}deg`,translate:`${position.x}px ${position.y}px`} as CSSProperties} onPointerDown={start} onPointerMove={move} onPointerUp={()=>{drag.current=null;}} onPointerCancel={()=>{drag.current=null;}} onClick={()=>{if(!moved.current)setColour(!colour);}} aria-label={caption} aria-pressed={colour}><span className="peg" aria-hidden="true"/><img src={url} alt={caption} loading="lazy" draggable={false}/><span>{caption}</span></button>;
-}
+const MAPS = 'https://www.google.com/maps/place/Karzan+Horse+Riding/@35.5015957,45.4217273,16z';
+const INSTA = 'https://www.instagram.com/karzanhorseriding/';
+
 function ClubPage() {
- const [language,setLanguage] = useState<Language>('en'); const t=copy[language]; const rtl=language!=='en';
- const [hydrated,setHydrated]=useState(false); const [menu,setMenu]=useState(false);const [season,setSeason]=useState(false);const [flipped,setFlipped]=useState<number|null>(null);const [selectedRide,setSelectedRide]=useState('');const [experience,setExperience]=useState('0');const [stamped,setStamped]=useState(false);const [notice,setNotice]=useState('');
- const trailRef=useRef<HTMLElement>(null); const horseRef=useRef<HTMLDivElement>(null);
- useEffect(()=>{setHydrated(true);},[]);
- useEffect(()=>{document.documentElement.lang=language==='ku'?'ckb':language;document.documentElement.dir=rtl?'rtl':'ltr';},[language,rtl]);
- useEffect(()=>{let frame=0;const update=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const el=trailRef.current; const h=horseRef.current;if(!el||!h)return;const rect=el.getBoundingClientRect();const p=Math.max(0,Math.min(1,(window.innerHeight*.7-rect.top)/(rect.height*.8)));h.style.left=`${8+p*80}%`;h.style.top=`${105+Math.sin(p*Math.PI*2)*28}px`;});};window.addEventListener('scroll',update,{passive:true});update();return()=>{window.removeEventListener('scroll',update);cancelAnimationFrame(frame);};},[]);
- function submit(e:FormEvent<HTMLFormElement>) {e.preventDefault();const data=new FormData(e.currentTarget);const text=telegramMessage({name:String(data.get('name')??''),phone:String(data.get('phone')??''),date:String(data.get('date')??''),riders:String(data.get('riders')??''),experience:t.levels[Number(experience)]??t.levels[0]??'',ride:selectedRide},t);const url=whatsappUrl(clubWhatsApp,text);if(!url){setNotice(t.missing);return;}setStamped(true);setNotice(t.note);window.open(url,'_blank','noopener,noreferrer');}
- return <div className="club-site" dir={rtl?'rtl':'ltr'}>
-  <div className="top-kilim" aria-hidden="true"/>
-  <header className="masthead"><a href="#home" className="mini-brand" aria-label="Aspswar home"><img src={horse.url} alt=""/><span>ASPSWAR<small>{t.club}</small></span></a>
-   <nav className="desktop-nav" aria-label={t.menu}>{anchors.map((id,i)=><a href={`#${id}`} key={id}>{t.nav[i]}</a>)}</nav>
-   <div className="header-actions"><div className="languages" aria-label="Language">{(['en','ku','ar'] as Language[]).map(l=><button key={l} lang={l==='ku'?'ckb':l} aria-pressed={language===l} onClick={()=>setLanguage(l)}>{l==='en'?'EN':l==='ku'?'کوردی':'عربي'}</button>)}</div><a className="stamp-button header-book" href="#booking">{t.book}<span aria-hidden="true">↗</span></a>{hydrated&&<button className="menu-sign" onClick={()=>setMenu(!menu)} aria-expanded={menu}>{menu?t.close:t.menu}</button>}</div>
-  </header>
-  {menu&&<nav className="mobile-nav" aria-label={t.menu}>{anchors.map((id,i)=><a href={`#${id}`} key={id} onClick={()=>setMenu(false)}>{t.nav[i]}</a>)}<a href="#booking" onClick={()=>setMenu(false)}>{t.book}</a></nav>}
-  <main>
-   <section className="hero" id="home"><div className="hero-copy"><div className="eyebrow"><span/> {t.place} <span/></div><p className="hero-kicker">{t.eyebrow}</p><h1>{t.title[0]}<br/><span>{t.title[1]}</span></h1><p className="hero-intro">{t.intro}</p><p className="hero-welcome">{t.welcome}</p><div className="hero-buttons"><a href="#booking" className="stamp-button">{t.book}<span aria-hidden="true">↗</span></a><a className="text-link" href="#rides">{t.explore} <span aria-hidden="true">→</span></a></div><div className="hero-bottom"><div className="club-seal"><span>ASPSWAR</span><img src={horse.url} alt=""/><span>KURDISTAN</span></div><p>{t.club}<br/><span>نادي كارزان للفروسية</span></p><span className="small-flower" aria-hidden="true">✳</span></div></div>
-    <div className="hero-photo-frame"><div className="corner corner-a"/><div className="corner corner-b"/><img className="hero-photo" src={spring.url} alt={t.captions[1]} fetchPriority="high"/><div className="saloon-door door-left" aria-hidden="true"/><div className="saloon-door door-right" aria-hidden="true"/><div className="photo-tag"><span>ASPSWAR</span><small>{t.club}</small></div><div className="field-stamp"><span>KURDISTAN</span><b>اترك أثراً<br/>لا غباراً</b><span>ON HORSEBACK</span></div><p className="photo-caption">01 — {t.captions[1]}</p></div>
-   </section>
-   <div className="follow-trail"><span>✦</span><a href="#seasons">{t.scroll} <span aria-hidden="true">↓</span></a><span>✦</span></div><Rope/>
-   <section className="seasons section-wrap" id="seasons"><div className="section-heading"><p className="eyebrow">{t.seasonsLabel}</p><h2>{t.seasonsTitle}</h2><p>{t.seasonsIntro}</p></div><div className={`season-picture ${season?'is-winter':''}`}><img src={season?winter.url:spring.url} alt={season?t.winter:t.spring} loading="lazy"/><div className="season-particles" aria-hidden="true">{Array.from({length:12},(_,i)=><i key={i} style={{left:`${i*8+2}%`,animationDelay:`${i*.45}s`}}/>)}</div><div className="season-label"><span>— ASPSWAR —</span><h3>{season?t.winter:t.spring}</h3></div><div className="season-control"><span className={!season?'active':''}>{t.spring}</span><button aria-label={t.lever} aria-pressed={season} onClick={()=>setSeason(!season)} className="wood-lever"><span className={season?'pulled':''}/></button><span className={season?'active':''}>{t.winter}</span></div></div><p className="little-note">{t.seasonNote}</p></section>
-   <section className="ride-board" id="rides"><div className="section-heading"><p className="eyebrow">{t.ridesLabel}</p><h2>{t.ridesTitle}</h2><p>{t.ridesIntro}</p></div><div className="posters">{[rider,trail,club].map((p,i)=><article className={`wanted-poster ${flipped===i?'flipped':''}`} key={p.asset_id}><div className="nail"/><div className="poster-inner">{flipped===i?<div className="poster-back"><span className="poster-number">NO. 0{i+1}</span><h3>{t.rides[i]}</h3><p>{t.details[i]}</p><a className="stamp-button" href="#booking" onClick={()=>setSelectedRide(t.rides[i]??'')}>{t.ask}</a><button className="poster-turn" onClick={()=>setFlipped(null)}>{t.back} ↶</button></div>:<><div className="wanted-word">{t.wanted}</div><p className="poster-sub">{t.rideSubs[i]}</p><img src={p.url} alt={t.rides[i]} loading="lazy"/><h3>{t.rides[i]}</h3><div className="poster-rule">◆</div><button className="poster-turn" onClick={()=>setFlipped(i)}>{t.flip} ↻</button></>}</div></article>)}</div><p className="board-note">{t.availability}</p></section>
-   <section className="trail-section section-wrap" id="trail" ref={trailRef}><div className="section-heading"><p className="eyebrow">{t.trailLabel}</p><h2>{t.trailTitle}</h2></div><div className="journey" dir="ltr"><svg className="trail-line" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><path d="M 70 125 C 200 10 250 205 400 130 S 600 35 710 120 S 880 220 940 105"/></svg><div className="walking-horse" ref={horseRef}><span className="dust"/><img src={horse.url} alt=""/></div><div className="journey-stops" dir={rtl?'rtl':'ltr'}>{t.steps.map((s,i)=><div key={s}><span className="stop-number">0{i+1}</span><h3>{s}</h3><p>{t.stepCopy[i]}</p></div>)}</div></div></section><Rope/>
-   <section className="gallery-section" id="gallery"><div className="section-heading"><p className="eyebrow">{t.galleryLabel}</p><h2>{t.galleryTitle}</h2><p>{t.galleryIntro}</p></div><div className="gallery-rope"><div className="photo-line">{photos.map((p,i)=><Photo key={p.asset_id} url={p.url} caption={t.captions[i]??''} index={i}/>)}</div></div><p className="little-note">{t.drag}</p></section>
-   <section className="booking-section section-wrap" id="booking"><div className="booking-copy"><p className="eyebrow">{t.bookingLabel}</p><h2>{t.bookingTitle}</h2><p>{t.bookingIntro}</p><img src={logo.url} alt="Aspswar · نادي كارزان للفروسية" className="booking-logo"/></div><form className="telegram" onSubmit={submit}><div className="telegram-header"><span>◆</span><strong>{t.telegram}</strong><span>◆</span></div><div className="telegram-address">{t.to}<span>№ 001</span></div><div className="form-fields"><label>{t.name}<input name="name" required autoComplete="name" maxLength={100}/></label><label>{t.phone}<input name="phone" required type="tel" autoComplete="tel" dir="ltr" maxLength={30}/></label><label>{t.date}<input name="date" required type="date"/></label><label>{t.riders}<input name="riders" required type="number" min="1" step="1" defaultValue="1"/></label><label className="experience-field"><span id="experience-label">{t.experience}</span><Select value={experience} onValueChange={setExperience} dir={rtl?'rtl':'ltr'}><SelectTrigger aria-labelledby="experience-label" className="telegram-select"><SelectValue/></SelectTrigger><SelectContent>{t.levels.map((l,i)=><SelectItem value={String(i)} key={l}>{l}</SelectItem>)}</SelectContent></Select></label></div>{selectedRide&&<p className="selected-ride">{selectedRide}<button type="button" aria-label="Remove selected ride" onClick={()=>setSelectedRide('')}>×</button></p>}<div className="telegram-send"><button className="stamp-button" type="submit">{t.send} <span aria-hidden="true">↗</span></button><p>{t.note}</p></div>{stamped&&<div className="sent-stamp" role="status">{t.ready}</div>}{notice&&<p className="form-notice" role="status">{notice}</p>}</form></section>
-  </main>
-  <footer><div className="footer-kilim"/><div className="footer-main"><div className="footer-brand"><img src={logo.url} alt="Aspswar"/><p>{t.footerLine}</p></div><div><h2>{t.footer}</h2><div className="footer-details"><div><h3>{t.location}</h3><p>{t.locationMissing}</p><div className="location-placeholder"><span>◆</span> KURDISTAN <small>{t.locationMissing}</small></div></div><div><h3>{t.hours}</h3><p>{t.hoursMissing}</p><h3>{t.contact}</h3><a href="tel:07707147676" dir="ltr">0770 714 7676</a><h3>{t.instagram}</h3><p>{t.instagramMissing}</p></div></div></div></div><div className="footer-bottom"><span>{t.rights}</span><span>{t.photoCredit}</span><a href="#home">↑ ASPSWAR</a></div></footer>
- </div>;
+  const [language, setLanguage] = useState<Language>('en');
+  const t = copy[language];
+  const rtl = language !== 'en';
+  const [menu, setMenu] = useState(false);
+  const [winterOn, setWinter] = useState(false);
+  const [ride, setRide] = useState('');
+  const [open, setOpen] = useState<number | null>(null);
+  const [notice, setNotice] = useState('');
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    document.documentElement.lang = language === 'ku' ? 'ckb' : language;
+    document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+  }, [language, rtl]);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    el.classList.add('animate');
+    const seen = new IntersectionObserver((items) => items.forEach((i) => {
+      if (i.isIntersecting) { i.target.classList.add('in'); seen.unobserve(i.target); }
+    }), { threshold: 0.12 });
+    el.querySelectorAll('.reveal').forEach((n) => seen.observe(n));
+    const onScroll = () => {
+      el.classList.toggle('scrolled', window.scrollY > 40);
+      el.style.setProperty('--shift', `${Math.min(window.scrollY, 800) * 0.25}px`);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => { seen.disconnect(); window.removeEventListener('scroll', onScroll); };
+  }, []);
+
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(null); };
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, []);
+
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const d = new FormData(e.currentTarget);
+    const get = (k: string) => String(d.get(k) ?? '');
+    const url = whatsappUrl(clubWhatsApp, telegramMessage({ name: get('name'), phone: get('phone'), date: get('date'), riders: get('riders'), experience: get('experience'), ride }, t));
+    if (!url) { setNotice(t.missing); return; }
+    setNotice(t.note);
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  return <div className="club-site" ref={root} dir={rtl ? 'rtl' : 'ltr'}>
+    <header className={menu ? 'bar open' : 'bar'}>
+      <a href="#home" className="brand">Aspswar</a>
+      <nav>{anchors.map((id, i) => <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>{t.nav[i]}</a>)}</nav>
+      <div className="languages">{(['en', 'ku', 'ar'] as Language[]).map((l) => <button key={l} aria-pressed={language === l} onClick={() => setLanguage(l)}>{l === 'en' ? 'EN' : l === 'ku' ? 'کوردی' : 'عربي'}</button>)}</div>
+      <button className="menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? t.close : t.menu}</button>
+    </header>
+    <main>
+      <section className="hero" id="home">
+        <img src={spring.url} alt={t.captions[1]} fetchPriority="high" />
+        <div className="hero-text" key={language}><h1>{t.title}</h1><p>{t.intro}</p><a className="button light" href="#booking">{t.book}</a></div>
+      </section>
+
+      <section className="wrap" id="seasons">
+        <h2 className="reveal">{t.seasonsTitle}</h2>
+        <div className="season reveal">
+          <img src={spring.url} alt={t.spring} loading="lazy" />
+          <img className={winterOn ? 'winter on' : 'winter'} src={winter.url} alt={t.winter} loading="lazy" />
+        </div>
+        <div className="tabs">{[t.spring, t.winter].map((s, i) => <button key={s} aria-pressed={winterOn === (i === 1)} onClick={() => setWinter(i === 1)}>{s}</button>)}</div>
+      </section>
+
+      <section className="wrap" id="rides">
+        <h2 className="reveal">{t.ridesTitle}</h2>
+        <div className="rides">{[rider, trail, club].map((p, i) => <a className="ride reveal" key={p.asset_id} href="#booking" onClick={() => setRide(t.rides[i] ?? '')}>
+          <div><img src={p.url} alt="" loading="lazy" /></div>
+          <h3>{t.rides[i]}</h3><p>{t.details[i]}</p><span>{t.ask}</span>
+        </a>)}</div>
+      </section>
+
+      <section className="wrap" id="gallery">
+        <h2 className="reveal">{t.galleryTitle}</h2>
+        <div className="grid">{photos.map((p, i) => <button className="reveal" key={p.asset_id} onClick={() => setOpen(i)}><img src={p.url} alt={t.captions[i]} loading="lazy" /></button>)}</div>
+      </section>
+      {open !== null && <button className="lightbox" onClick={() => setOpen(null)} aria-label={t.close}><img src={photos[open]?.url} alt={t.captions[open]} /></button>}
+
+      <section className="booking" id="booking">
+        <h2 className="reveal">{t.bookingTitle}</h2>
+        <form className="reveal" onSubmit={submit}>
+          <label>{t.name}<input name="name" required autoComplete="name" maxLength={100} /></label>
+          <label>{t.phone}<input name="phone" type="tel" required autoComplete="tel" dir="ltr" maxLength={30} /></label>
+          <label>{t.date}<input name="date" type="date" required /></label>
+          <label>{t.riders}<input name="riders" type="number" min="1" defaultValue="1" required /></label>
+          <label className="full">{t.experience}<select name="experience">{t.levels.map((l) => <option key={l}>{l}</option>)}</select></label>
+          {ride && <button type="button" className="full chosen" onClick={() => setRide('')}>{ride} ×</button>}
+          <button className="button light full" type="submit">{t.send}</button>
+          {notice && <p className="full" role="status">{notice}</p>}
+        </form>
+      </section>
+
+      <section className="wrap visit" id="visit">
+        <div className="reveal">
+          <h2>{t.visit}</h2>
+          <a href="tel:07707147676" dir="ltr">0770 714 7676</a>
+          <a href={MAPS} target="_blank" rel="noopener noreferrer">{t.map}</a>
+          <a href={INSTA} target="_blank" rel="noopener noreferrer">{t.instagram} @karzanhorseriding</a>
+        </div>
+        <iframe className="reveal" title={t.map} loading="lazy" src="https://maps.google.com/maps?q=35.5015957,45.4217273&z=14&output=embed" />
+      </section>
+    </main>
+    <footer><img src={logo.url} alt="Aspswar" /><p>{t.club}</p></footer>
+  </div>;
 }
