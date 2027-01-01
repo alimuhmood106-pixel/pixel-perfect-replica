@@ -20,3 +20,5 @@ h1,h2,h3,p{margin:0}h1,h2,h3,.brand{font-family:'Cormorant Garamond','Noto Naskh
 @keyframes zoom{from{scale:1.16}to{scale:1}}@keyframes rise{from{opacity:0;translate:0 28px}}@keyframes fade{from{opacity:0}}
 @media(max-width:800px){.bar{flex-wrap:wrap;gap:12px;justify-content:space-between}.menu{display:block}.bar nav{display:none;order:5;width:100%;flex-direction:column;gap:10px}.bar.open nav{display:flex}.rides,.visit{grid-template-columns:1fr}.grid button,.grid button:nth-child(n+4){grid-column:span 3;height:220px}.wrap{padding-block:72px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.animate .reveal{opacity:1;translate:none}.hero>img{translate:none}}
+
+.info{max-width:760px;margin-inline:auto;text-align:center;display:grid;gap:14px}.info p:first-child{font-size:1.5em;font-weight:600}

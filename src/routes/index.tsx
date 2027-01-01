@@ -83,6 +83,10 @@ function ClubPage() {
         <div className="hero-text" key={language}><h1>{t.title}</h1><p>{t.intro}</p><a className="button light" href="#booking">{t.book}</a></div>
       </section>
 
+      <section className="wrap info" id="info">
+        {t.info.map((line) => <p className="reveal" key={line}>{line}</p>)}
+      </section>
+
       <section className="wrap" id="rides">
         <h2 className="reveal">{t.ridesTitle}</h2>
         <div className="rides">{[winter, openTrail, groupSunset].map((p, i) => <a className="ride reveal" key={p} href="#booking" onClick={() => setRide(t.rides[i] ?? '')}>
