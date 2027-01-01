@@ -2,15 +2,15 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { copy, type Language } from '../lib/club-copy';
 import { clubWhatsApp, telegramMessage, whatsappUrl } from '../lib/booking';
-import spring from '../assets/spring.webp.asset.json';
-import winter from '../assets/winter.webp.asset.json';
-import rider from '../assets/rider.webp.asset.json';
-import trail from '../assets/trail.webp.asset.json';
-import club from '../assets/club.webp.asset.json';
+import spring from '../assets/spring.webp';
+import winter from '../assets/winter.webp';
+import rider from '../assets/rider.webp';
+import trail from '../assets/trail.webp';
+import club from '../assets/club.webp';
 import heroSunset from '../assets/hero-sunset.webp';
 import openTrail from '../assets/open-trail.webp';
 import groupSunset from '../assets/group-sunset.webp';
-import logo from '../assets/club-logo.png.asset.json';
+import logo from '../assets/club-logo.png';
 
 export const Route = createFileRoute('/')({
  head: () => ({ meta: [ {title:'Aspswar · Karzan Equestrian Club'}, {name:'description',content:'Real horses, open skies and Kurdish hospitality. Discover Karzan Equestrian Club and request a ride in Kurdistan.'}, {property:'og:title',content:'Aspswar · Karzan Equestrian Club'}, {property:'og:description',content:'A day in the saddle, in our corner of Kurdistan.'}, {property:'og:type',content:'website'}, {name:'twitter:card',content:'summary_large_image'} ] }),
@@ -85,7 +85,7 @@ function ClubPage() {
 
       <section className="wrap" id="rides">
         <h2 className="reveal">{t.ridesTitle}</h2>
-        <div className="rides">{[winter.url, openTrail, groupSunset].map((p, i) => <a className="ride reveal" key={p} href="#booking" onClick={() => setRide(t.rides[i] ?? '')}>
+        <div className="rides">{[winter, openTrail, groupSunset].map((p, i) => <a className="ride reveal" key={p} href="#booking" onClick={() => setRide(t.rides[i] ?? '')}>
           <div><img src={p} alt="" loading="lazy" /></div>
           <h3>{t.rides[i]}</h3><p>{t.details[i]}</p><span>{t.ask}</span>
         </a>)}</div>
@@ -93,9 +93,9 @@ function ClubPage() {
 
       <section className="wrap" id="gallery">
         <h2 className="reveal">{t.galleryTitle}</h2>
-        <div className="grid">{photos.map((p, i) => <button className="reveal" key={p.asset_id} onClick={() => setOpen(i)}><img src={p.url} alt={t.captions[i]} loading="lazy" /></button>)}</div>
+        <div className="grid">{photos.map((p, i) => <button className="reveal" key={p} onClick={() => setOpen(i)}><img src={p} alt={t.captions[i]} loading="lazy" /></button>)}</div>
       </section>
-      {open !== null && <button className="lightbox" onClick={() => setOpen(null)} aria-label={t.close}><img src={photos[open]?.url} alt={t.captions[open]} /></button>}
+      {open !== null && <button className="lightbox" onClick={() => setOpen(null)} aria-label={t.close}><img src={photos[open]} alt={t.captions[open]} /></button>}
 
       <section className="booking" id="booking">
         <h2 className="reveal">{t.bookingTitle}</h2>
@@ -121,6 +121,6 @@ function ClubPage() {
         <iframe className="reveal" title={t.map} loading="lazy" src="https://maps.google.com/maps?q=35.5015957,45.4217273&z=14&output=embed" />
       </section>
     </main>
-    <footer><img src={logo.url} alt="Aspswar" /><p>{t.club}</p></footer>
+    <footer><img src={logo} alt="Aspswar" /><p>{t.club}</p></footer>
   </div>;
 }
