@@ -8,8 +8,6 @@ import rider from '../assets/rider.webp.asset.json';
 import trail from '../assets/trail.webp.asset.json';
 import club from '../assets/club.webp.asset.json';
 import heroSunset from '../assets/hero-sunset.webp';
-import springRoad from '../assets/spring-road.webp';
-import firstRide from '../assets/first-ride.webp';
 import openTrail from '../assets/open-trail.webp';
 import groupSunset from '../assets/group-sunset.webp';
 import logo from '../assets/club-logo.png.asset.json';
@@ -18,18 +16,17 @@ export const Route = createFileRoute('/')({
  head: () => ({ meta: [ {title:'Aspswar · Karzan Equestrian Club'}, {name:'description',content:'Real horses, open skies and Kurdish hospitality. Discover Karzan Equestrian Club and request a ride in Kurdistan.'}, {property:'og:title',content:'Aspswar · Karzan Equestrian Club'}, {property:'og:description',content:'A day in the saddle, in our corner of Kurdistan.'}, {property:'og:type',content:'website'}, {name:'twitter:card',content:'summary_large_image'} ] }),
  component: ClubPage,
 });
-const anchors = ['seasons','rides','gallery','visit'];
+const anchors = ['rides','gallery','visit'];
 const photos = [rider,spring,trail,club];
 
 const MAPS = 'https://www.google.com/maps/place/Karzan+Horse+Riding/@35.5015957,45.4217273,16z';
 const INSTA = 'https://www.instagram.com/karzanhorseriding/';
 
 function ClubPage() {
-  const [language, setLanguage] = useState<Language>('en');
+  const [language, setLanguage] = useState<Language>('ku');
   const t = copy[language];
   const rtl = language !== 'en';
   const [menu, setMenu] = useState(false);
-  const [winterOn, setWinter] = useState(false);
   const [ride, setRide] = useState('');
   const [open, setOpen] = useState<number | null>(null);
   const [notice, setNotice] = useState('');
@@ -76,7 +73,7 @@ function ClubPage() {
   return <div className="club-site" ref={root} dir={rtl ? 'rtl' : 'ltr'}>
     <header className={menu ? 'bar open' : 'bar'}>
       <a href="#home" className="brand">Aspswar</a>
-      <nav>{anchors.map((id, i) => <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>{t.nav[i]}</a>)}</nav>
+      <nav>{anchors.map((id, i) => <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>{t.nav[i + 1]}</a>)}</nav>
       <div className="languages">{(['en', 'ku', 'ar'] as Language[]).map((l) => <button key={l} aria-pressed={language === l} onClick={() => setLanguage(l)}>{l === 'en' ? 'EN' : l === 'ku' ? 'کوردی' : 'عربي'}</button>)}</div>
       <button className="menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? t.close : t.menu}</button>
     </header>
@@ -86,18 +83,9 @@ function ClubPage() {
         <div className="hero-text" key={language}><h1>{t.title}</h1><p>{t.intro}</p><a className="button light" href="#booking">{t.book}</a></div>
       </section>
 
-      <section className="wrap" id="seasons">
-        <h2 className="reveal">{t.seasonsTitle}</h2>
-        <div className="season reveal">
-          <img src={springRoad} alt={t.spring} loading="lazy" />
-          <img className={winterOn ? 'winter on' : 'winter'} src={winter.url} alt={t.winter} loading="lazy" />
-        </div>
-        <div className="tabs">{[t.spring, t.winter].map((s, i) => <button key={s} aria-pressed={winterOn === (i === 1)} onClick={() => setWinter(i === 1)}>{s}</button>)}</div>
-      </section>
-
       <section className="wrap" id="rides">
         <h2 className="reveal">{t.ridesTitle}</h2>
-        <div className="rides">{[firstRide, openTrail, groupSunset].map((p, i) => <a className="ride reveal" key={p} href="#booking" onClick={() => setRide(t.rides[i] ?? '')}>
+        <div className="rides">{[winter.url, openTrail, groupSunset].map((p, i) => <a className="ride reveal" key={p} href="#booking" onClick={() => setRide(t.rides[i] ?? '')}>
           <div><img src={p} alt="" loading="lazy" /></div>
           <h3>{t.rides[i]}</h3><p>{t.details[i]}</p><span>{t.ask}</span>
         </a>)}</div>
