@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App architecture
+- Use TanStack Start with page sections on the home route, client-safe copy and booking helpers in src/lib, and CDN asset pointers; keeps the brochure lightweight and WhatsApp requests user-controlled.
