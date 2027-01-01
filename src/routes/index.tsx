@@ -7,6 +7,11 @@ import winter from '../assets/winter.webp.asset.json';
 import rider from '../assets/rider.webp.asset.json';
 import trail from '../assets/trail.webp.asset.json';
 import club from '../assets/club.webp.asset.json';
+import heroSunset from '../assets/hero-sunset.webp';
+import springRoad from '../assets/spring-road.webp';
+import firstRide from '../assets/first-ride.webp';
+import openTrail from '../assets/open-trail.webp';
+import groupSunset from '../assets/group-sunset.webp';
 import logo from '../assets/club-logo.png.asset.json';
 
 export const Route = createFileRoute('/')({
@@ -14,7 +19,7 @@ export const Route = createFileRoute('/')({
  component: ClubPage,
 });
 const anchors = ['seasons','rides','gallery','visit'];
-const photos = [rider,spring,trail,club,winter];
+const photos = [rider,spring,trail,club];
 
 const MAPS = 'https://www.google.com/maps/place/Karzan+Horse+Riding/@35.5015957,45.4217273,16z';
 const INSTA = 'https://www.instagram.com/karzanhorseriding/';
@@ -77,14 +82,14 @@ function ClubPage() {
     </header>
     <main>
       <section className="hero" id="home">
-        <img src={spring.url} alt={t.captions[1]} fetchPriority="high" />
+        <img src={heroSunset} alt={t.title} fetchPriority="high" />
         <div className="hero-text" key={language}><h1>{t.title}</h1><p>{t.intro}</p><a className="button light" href="#booking">{t.book}</a></div>
       </section>
 
       <section className="wrap" id="seasons">
         <h2 className="reveal">{t.seasonsTitle}</h2>
         <div className="season reveal">
-          <img src={spring.url} alt={t.spring} loading="lazy" />
+          <img src={springRoad} alt={t.spring} loading="lazy" />
           <img className={winterOn ? 'winter on' : 'winter'} src={winter.url} alt={t.winter} loading="lazy" />
         </div>
         <div className="tabs">{[t.spring, t.winter].map((s, i) => <button key={s} aria-pressed={winterOn === (i === 1)} onClick={() => setWinter(i === 1)}>{s}</button>)}</div>
@@ -92,8 +97,8 @@ function ClubPage() {
 
       <section className="wrap" id="rides">
         <h2 className="reveal">{t.ridesTitle}</h2>
-        <div className="rides">{[rider, trail, club].map((p, i) => <a className="ride reveal" key={p.asset_id} href="#booking" onClick={() => setRide(t.rides[i] ?? '')}>
-          <div><img src={p.url} alt="" loading="lazy" /></div>
+        <div className="rides">{[firstRide, openTrail, groupSunset].map((p, i) => <a className="ride reveal" key={p} href="#booking" onClick={() => setRide(t.rides[i] ?? '')}>
+          <div><img src={p} alt="" loading="lazy" /></div>
           <h3>{t.rides[i]}</h3><p>{t.details[i]}</p><span>{t.ask}</span>
         </a>)}</div>
       </section>
