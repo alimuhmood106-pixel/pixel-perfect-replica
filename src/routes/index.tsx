@@ -84,7 +84,7 @@ function ClubPage() {
       </section>
 
       <section className="wrap info" id="info">
-        {t.info.map((line) => <p className="reveal" key={line}>{line}</p>)}
+        {t.info.map((line, i) => <p className="reveal" key={i}>{line}</p>)}
       </section>
 
       <section className="wrap" id="rides">
